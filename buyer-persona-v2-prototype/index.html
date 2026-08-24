@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DOC ROI · AI Buyer Persona Treatment Pill</title>
+  <style>
+    :root {
+      --ink: #05070b;
+      --navy: #003b5c;
+      --sky: #eaf6fb;
+      --line: #dbe6ee;
+      --muted: #5f6b7a;
+      --soft: #f6f7f9;
+      --white: #ffffff;
+      --radius: 22px;
+      --shadow: 0 22px 70px rgba(11, 15, 25, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--soft);
+      color: var(--ink);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .container { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #05070b;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .topbar-inner {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo {
+      height: 38px;
+      width: auto;
+      display: block;
+    }
+    .topbar nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #d8ecf8;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .topbar nav a {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(216,236,248,.22);
+      border-radius: 999px;
+      padding: 0 13px;
+    }
+
+    .hero {
+      min-height: 620px;
+      display: grid;
+      align-items: center;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(5,7,11,.95), rgba(0,59,92,.78)),
+        radial-gradient(circle at 82% 18%, rgba(234,246,251,.16), transparent 28%),
+        linear-gradient(140deg, #0b1118, #06334e 55%, #05070b);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 420px;
+      gap: 34px;
+      align-items: center;
+      padding: 74px 0;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      min-height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--sky);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 24px 0 20px;
+      max-width: 820px;
+      font-size: clamp(58px, 8vw, 112px);
+      line-height: .88;
+      letter-spacing: 0;
+      font-weight: 950;
+    }
+    .hero-copy {
+      max-width: 700px;
+      margin: 0;
+      color: #d8ecf8;
+      font-size: clamp(20px, 2.2vw, 28px);
+      line-height: 1.45;
+      font-weight: 650;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+    .btn {
+      border: 0;
+      min-height: 52px;
+      border-radius: 999px;
+      padding: 0 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 950;
+    }
+    .btn.primary { background: #fff; color: var(--navy); }
+    .btn.secondary { background: var(--sky); color: var(--navy); border: 1px solid #d8ecf8; }
+    .btn.dark { background: var(--navy); color: #fff; }
+    .btn.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.25); }
+
+    .clinical-card {
+      border-radius: 28px;
+      background: rgba(5,7,11,.86);
+      border: 1px solid rgba(216,236,248,.16);
+      box-shadow: 0 30px 100px rgba(0,0,0,.28);
+      padding: 30px;
+    }
+    .clinical-card h2 {
+      margin: 0 0 18px;
+      color: #fff;
+      font-size: 42px;
+      line-height: 1;
+    }
+    .clinical-card p {
+      margin: 0 0 22px;
+      color: #d8ecf8;
+      font-size: 18px;
+      line-height: 1.55;
+    }
+    .clinical-card dl {
+      margin: 0;
+      display: grid;
+      gap: 0;
+    }
+    .clinical-card div {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 18px;
+      padding: 16px 0;
+      border-top: 1px solid rgba(255,255,255,.14);
+    }
+    .clinical-card dt { color: #fff; font-size: 20px; font-weight: 950; }
+    .clinical-card dd { margin: 0; color: #eaf6fb; font-size: 19px; line-height: 1.25; }
+
+    .builder {
+      padding: 62px 0 80px;
+    }
+    .section-head {
+      display: grid;
+      gap: 12px;
+      max-width: 850px;
+      margin-bottom: 26px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: .98;
+      font-weight: 950;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.55;
+      font-weight: 650;
+    }
+
+    .builder-shell {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      grid-template-areas:
+        "process editor"
+        "process feed"
+        "process preview";
+      gap: 18px;
+      align-items: start;
+    }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .process-panel {
+      grid-area: process;
+      position: sticky;
+      top: 92px;
+      padding: 16px;
+    }
+    .process-panel h3 {
+      margin: 12px 0 16px;
+      font-size: 24px;
+      line-height: 1.05;
+    }
+    .step-list {
+      display: grid;
+      gap: 9px;
+    }
+    .step {
+      min-height: 48px;
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      padding: 7px;
+      text-align: left;
+      cursor: pointer;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .step span {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--sky);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 950;
+    }
+    .step.active {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(0,59,92,.08);
+    }
+
+    .editor-panel {
+      grid-area: editor;
+      padding: clamp(20px, 3vw, 34px);
+    }
+    .editor-panel h3 {
+      margin: 14px 0 8px;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1;
+    }
+    .editor-panel > p {
+      max-width: 760px;
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1.42;
+      font-weight: 650;
+    }
+    .question-box {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+      padding: 18px;
+      margin: 0 0 22px;
+    }
+    .question-box strong {
+      display: block;
+      color: var(--navy);
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 950;
+      margin-bottom: 8px;
+    }
+    .question-box p {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.35;
+      font-weight: 900;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+    .field label {
+      font-size: 13px;
+      font-weight: 950;
+      color: var(--ink);
+    }
+    .field small {
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 54px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      padding: 14px 16px;
+      color: var(--ink);
+      font-weight: 650;
+    }
+    .field textarea { min-height: 112px; resize: vertical; }
+    .span-2 { grid-column: 1 / -1; }
+
+    .generation-card {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 18px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #fff;
+      padding: 18px;
+    }
+    .generation-card img {
+      width: 180px;
+      height: 180px;
+      border-radius: 18px;
+      object-fit: cover;
+      background: var(--soft);
+    }
+    .generation-card h4 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 28px;
+      line-height: 1;
+    }
+    .generation-card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.55;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      border-radius: 999px;
+      background: var(--sky);
+      color: var(--navy);
+      border: 1px solid #d8ecf8;
+      padding: 0 11px;
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    .feed-panel {
+      grid-area: feed;
+      padding: 22px;
+    }
+    .feed-layout {
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .feed-panel h3 {
+      margin: 12px 0 10px;
+      font-size: 36px;
+      line-height: 1;
+    }
+    .feed-panel p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+    .feed-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .feed-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--soft);
+      padding: 16px;
+    }
+    .feed-card strong {
+      display: block;
+      color: var(--navy);
+      font-weight: 950;
+      margin-bottom: 8px;
+    }
+    .feed-card p {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .preview-panel {
+      grid-area: preview;
+      padding: 22px;
+    }
+    .preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .preview-head h3 {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1;
+    }
+    .persona-sheet {
+      border: 2px solid var(--ink);
+      border-radius: 24px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .persona-sheet header {
+      display: grid;
+      grid-template-columns: 1fr 138px;
+      gap: 18px;
+      align-items: center;
+      background: var(--ink);
+      color: #fff;
+      padding: 22px;
+    }
+    .persona-sheet header span {
+      color: #d8ecf8;
+      font-size: 12px;
+      font-weight: 950;
+      text-transform: uppercase;
+    }
+    .persona-sheet header h4 {
+      margin: 8px 0;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: .95;
+    }
+    .persona-sheet header p {
+      margin: 0;
+      color: #d8ecf8;
+    }
+    .persona-sheet header img {
+      width: 138px;
+      height: 138px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 4px solid var(--sky);
+    }
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      background: var(--line);
+      gap: 1px;
+    }
+    .sheet-block {
+      min-height: 158px;
+      background: #fff;
+      padding: 16px;
+    }
+    .sheet-block h5 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 950;
+    }
+    .sheet-block p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 1040px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .builder-shell {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "process"
+          "editor"
+          "feed"
+          "preview";
+      }
+      .process-panel { position: static; }
+      .step-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .feed-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .container { width: min(100% - 24px, 1180px); }
+      .topbar nav a { display: none; }
+      .hero { min-height: auto; }
+      .hero-grid { padding: 54px 0; }
+      h1 { font-size: 48px; }
+      .hero-copy { font-size: 19px; }
+      .clinical-card { padding: 22px; border-radius: 22px; }
+      .clinical-card h2 { font-size: 34px; }
+      .clinical-card div { grid-template-columns: 1fr; gap: 5px; }
+      .step-list, .form-grid, .feed-card-grid, .sheet-grid { grid-template-columns: 1fr; }
+      .editor-panel, .feed-panel, .preview-panel { padding: 18px; }
+      .generation-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .persona-sheet header { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="https://docroi.marketing/kai-equation/" aria-label="DOC ROI">
+        <img class="logo" src="https://docroi.marketing/wp-content/uploads/2024/12/Logo_Doctor_ROI.jpg" alt="DOC ROI" />
+      </a>
+      <nav>
+        <a href="#builder">Builder</a>
+        <a href="#preview">Live sheet</a>
+        <a href="#exports">Exports</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">PILL · BASIC</span>
+        <h1>AI Buyer Persona</h1>
+        <p class="hero-copy">A guided DOC ROI treatment tool to build a strategic, visual and exportable Buyer Persona profile from a single canonical intelligence state.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#builder">Start guided builder</a>
+          <a class="btn ghost" href="#preview">View live sheet</a>
+        </div>
+      </div>
+
+      <aside class="clinical-card">
+        <h2>Clinical objective</h2>
+        <p>Turn a customer hypothesis into a structured intelligence system for content, channel architecture, product perception and decision-making.</p>
+        <dl>
+          <div><dt>Level</dt><dd>Professional learning tool</dd></div>
+          <div><dt>Engine</dt><dd>Generation, gender profile, needs, channels, keywords and KPIs</dd></div>
+          <div><dt>Output</dt><dd>Complete Buyer Persona dossier</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <main class="builder container" id="builder">
+    <div class="section-head">
+      <span class="pill">Guided treatment</span>
+      <h2>Build the profile, learn the model, export the dossier.</h2>
+      <p>This first prototype focuses on information architecture and visual rhythm: process, editor, formative feed and live final sheet.</p>
+    </div>
+
+    <div class="builder-shell">
+      <aside class="panel process-panel">
+        <span class="pill">Process</span>
+        <h3>Buyer Persona elements</h3>
+        <div class="step-list">
+          <button class="step active"><span>01</span>Case setup</button>
+          <button class="step"><span>02</span>Identity</button>
+          <button class="step"><span>03</span>Generation profile</button>
+          <button class="step"><span>04</span>Core need</button>
+          <button class="step"><span>05</span>Empathy map</button>
+          <button class="step"><span>06</span>Purchase behavior</button>
+          <button class="step"><span>07</span>Web demand</button>
+          <button class="step"><span>08</span>Content attraction</button>
+          <button class="step"><span>09</span>Product perception</button>
+          <button class="step"><span>10</span>Channel architecture</button>
+          <button class="step"><span>11</span>Keywords</button>
+          <button class="step"><span>12</span>Final dossier</button>
+        </div>
+      </aside>
+
+      <section class="panel editor-panel">
+        <span class="pill">Section form</span>
+        <h3>Generation profile</h3>
+        <p>Select the generation first, then the visual gender profile. The system should hydrate the persona image, context, channels, content preferences and trust signals automatically.</p>
+
+        <div class="question-box">
+          <strong>Working question</strong>
+          <p>What cultural and digital generation best explains how this Buyer Persona trusts, consumes, compares and decides?</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="generation">Generation</label>
+            <small>Used as cultural and digital context, not as a rigid stereotype.</small>
+            <select id="generation">
+              <option>Millennials / Generation Y (1981-1996)</option>
+              <option>Generation X (1965-1980)</option>
+              <option>Generation Z / Centennials (1997-2012)</option>
+              <option>Baby Boomers (1946-1964)</option>
+              <option>Silent Generation (1928-1945)</option>
+              <option>Generation Alpha (2013-present)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="visualProfile">Visual profile</label>
+            <small>Changes the portrait and supports classroom discussion about representation.</small>
+            <select id="visualProfile">
+              <option>Female profile</option>
+              <option>Male profile</option>
+              <option>Neutral / custom profile</option>
+            </select>
+          </div>
+
+          <article class="generation-card">
+            <img src="https://docroi.marketing/wp-content/uploads/2026/08/Millennials-o-Generacion-Y-1981-–-1996.png" alt="Millennial Buyer Persona portrait" />
+            <div>
+              <h4>Millennials / Generation Y</h4>
+              <p>Experience-driven, digitally fluent and demanding with transparency. This persona responds well to immediate usefulness, credible social proof, mobile-first journeys and values-based communication.</p>
+              <div class="tag-row">
+                <span class="tag">Mobile web</span>
+                <span class="tag">Instagram</span>
+                <span class="tag">LinkedIn</span>
+                <span class="tag">Email alerts</span>
+                <span class="tag">Peer proof</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="field span-2">
+            <label for="interpretation">Strategic interpretation</label>
+            <small>This will feed the final dossier, channel decisions and AI prompt export.</small>
+            <textarea id="interpretation">This Buyer Persona needs a clear value promise, visible proof, mobile-optimized content and a frictionless path from comparison to action.</textarea>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel feed-panel">
+        <div class="feed-layout">
+          <div>
+            <span class="pill">Learning feed</span>
+            <h3>Generation is context, not destiny.</h3>
+            <p>The generation module helps students understand how historical context, technology adoption, media habits and trust patterns influence customer behavior. It should enrich the profile automatically while keeping the student in control.</p>
+          </div>
+          <div class="feed-card-grid">
+            <article class="feed-card">
+              <strong>What to observe</strong>
+              <p>Digital familiarity, attention span, risk perception, channel tolerance and evidence needed before acting.</p>
+            </article>
+            <article class="feed-card">
+              <strong>What to avoid</strong>
+              <p>Do not reduce the persona to an age label. Use generation as a working hypothesis that must be validated.</p>
+            </article>
+            <article class="feed-card">
+              <strong>Gender profile</strong>
+              <p>The portrait is a visual anchor. It supports empathy, but the strategic profile must be based on behavior and context.</p>
+            </article>
+            <article class="feed-card">
+              <strong>Business connection</strong>
+              <p>Generation affects content depth, channel architecture, product perception, trust triggers and conversion path.</p>
+            </article>
+          </div>
+        </div>
+      </aside>
+
+      <section class="panel preview-panel" id="preview">
+        <div class="preview-head">
+          <div>
+            <span class="pill">Live dossier</span>
+            <h3>Buyer Persona sheet</h3>
+          </div>
+          <button class="btn secondary">Print / save PDF</button>
+        </div>
+
+        <article class="persona-sheet">
+          <header>
+            <div>
+              <span>DOC ROI · AI Buyer Persona</span>
+              <h4>Strategic Millennial Buyer</h4>
+              <p>Product category pending · Market pending</p>
+            </div>
+            <img src="https://docroi.marketing/wp-content/uploads/2026/08/Millennials-o-Generacion-Y-1981-–-1996.png" alt="Buyer Persona portrait" />
+          </header>
+          <div class="sheet-grid">
+            <section class="sheet-block">
+              <h5>Identity</h5>
+              <p>Millennial profile, mobile-first, comparison-oriented and sensitive to transparency, community and proof.</p>
+            </section>
+            <section class="sheet-block">
+              <h5>Core need</h5>
+              <p>Reduce uncertainty and understand whether the offer creates real personal or professional value.</p>
+            </section>
+            <section class="sheet-block">
+              <h5>Trust triggers</h5>
+              <p>Use cases, social proof, clear benefits, visible pricing logic and credible expert framing.</p>
+            </section>
+            <section class="sheet-block">
+              <h5>Content</h5>
+              <p>Short video, practical guides, comparison assets, newsletters and interactive resources.</p>
+            </section>
+            <section class="sheet-block">
+              <h5>Channels</h5>
+              <p>Mobile web, LinkedIn, Instagram, search, email alerts and community touchpoints.</p>
+            </section>
+            <section class="sheet-block">
+              <h5>Outputs</h5>
+              <p>PDF dossier, PNG sheet, JSON project file and reusable AI prompt.</p>
+            </section>
+          </div>
+        </article>
+
+        <div class="export-bar" id="exports">
+          <button class="btn dark">Download PDF</button>
+          <button class="btn secondary">Download PNG</button>
+          <button class="btn secondary">Copy JSON</button>
+          <button class="btn secondary">Generate AI prompt</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
